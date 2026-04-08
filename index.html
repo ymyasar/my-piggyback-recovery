@@ -5,11 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <title id="pageTitle"></title>
-<meta id="metaDescription" name="description" content="" />
-<meta id="ogTitle" property="og:title" content="" />
-<meta id="ogDescription" property="og:description" content="" />
+  <meta id="metaDescription" name="description" content="" />
+  <meta id="ogTitle" property="og:title" content="" />
+  <meta id="ogDescription" property="og:description" content="" />
 
-  
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="en_GB" />
 
@@ -26,18 +25,22 @@
         extend: {
           colors: {
             brand: {
-              orange: '#f97316',
-              orangeDark: '#ea580c',
-              dark: '#0f172a',
-              darker: '#020617',
-              soft: '#fff7ed',
-              softBorder: '#fed7aa',
+              pink: '#ff4da6',
+              purple: '#7c3aed',
+              dark: '#050505',
+              darker: '#020202',
+              soft: '#0b0b0f',
+              softBorder: 'rgba(255,255,255,0.08)',
               green: '#16a34a'
             }
           },
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
             display: ['Barlow', 'sans-serif'],
+          },
+          boxShadow: {
+            'cta-glow': '0 0 22px rgba(255, 77, 166, 0.28)',
+            'cta-glow-strong': '0 0 32px rgba(255, 77, 166, 0.36)'
           }
         }
       }
@@ -47,16 +50,30 @@
   <style>
     .animate-on-scroll { opacity: 0; transform: translateY(20px); transition: all 0.65s ease-out; }
     .animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
-    body { padding-bottom: 88px; }
+
+    body {
+      padding-bottom: 88px;
+      background: #020202;
+      color: #f8fafc;
+    }
     @media (min-width: 768px) { body { padding-bottom: 0; } }
+
     ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: #fff7ed; }
-    ::-webkit-scrollbar-thumb { background: #fdba74; border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #f97316; }
+    ::-webkit-scrollbar-track { background: #050505; }
+    ::-webkit-scrollbar-thumb { background: #7c3aed; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #ff4da6; }
+
+    .call-emphasis {
+      box-shadow: 0 0 22px rgba(255, 77, 166, 0.28);
+    }
+
+    .call-emphasis:hover {
+      box-shadow: 0 0 32px rgba(124, 58, 237, 0.34);
+    }
   </style>
 </head>
 
-<body class="bg-white text-slate-800 font-sans antialiased selection:bg-brand-orange selection:text-white">
+<body class="bg-brand-darker text-slate-100 font-sans antialiased selection:bg-brand-pink selection:text-white">
 
   <script>
   const SITE = {
@@ -91,120 +108,121 @@
     ]
   };
 </script>
+
   <!-- Top Strip -->
-  <div id="topStrip" class="bg-brand-dark text-white py-2 px-4 text-center text-xs sm:text-sm font-bold tracking-wider uppercase">
-  24/7 Recovery Service • Fast Response • Call Or WhatsApp Now
-</div>
+  <div id="topStrip" class="bg-brand-dark text-white py-2 px-4 text-center text-xs sm:text-sm font-bold tracking-wider uppercase border-b border-white/5">
+    24/7 Recovery Service • Fast Response • Call Or WhatsApp Now
+  </div>
 
   <!-- Header -->
-<header class="sticky top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-orange-100 shadow-sm">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center h-20">
+  <header class="sticky top-0 z-50 bg-brand-dark/90 backdrop-blur-xl border-b border-white/10 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center h-20">
 
-      <!-- Left: Logo -->
-      <div class="flex items-center gap-3 shrink-0">
-        <div class="w-11 h-11 rounded-xl bg-brand-orange flex items-center justify-center shadow-lg shadow-orange-200">
-          <i data-lucide="truck" class="w-6 h-6 text-white"></i>
+        <!-- Left: Logo -->
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="w-11 h-11 rounded-xl bg-brand-pink flex items-center justify-center shadow-lg shadow-[rgba(255,77,166,0.22)]">
+            <i data-lucide="truck" class="w-6 h-6 text-white"></i>
+          </div>
+          <div>
+            <span id="brandLine1" class="block font-display text-2xl font-bold uppercase tracking-wide text-white leading-none"></span>
+            <span id="brandLine2" class="block text-brand-purple text-xs font-bold uppercase tracking-[0.25em] leading-none mt-1"></span>
+          </div>
         </div>
-        <div>
-          <span id="brandLine1" class="block font-display text-2xl font-bold uppercase tracking-wide text-brand-dark leading-none"></span>
-          <span id="brandLine2" class="block text-brand-orange text-xs font-bold uppercase tracking-[0.25em] leading-none mt-1"></span>
+
+        <!-- Center: Desktop nav -->
+        <nav class="hidden md:flex items-center gap-8 flex-1 justify-center">
+          <a href="#services" class="text-slate-300 hover:text-brand-purple font-medium transition">Services</a>
+          <a href="#areas" class="text-slate-300 hover:text-brand-purple font-medium transition">Areas</a>
+          <a href="#trust" class="text-slate-300 hover:text-brand-purple font-medium transition">Why Us</a>
+          <a href="#quote" class="text-slate-300 hover:text-brand-purple font-medium transition">Quote</a>
+        </nav>
+
+        <!-- Right: Desktop call button -->
+        <div class="hidden md:flex items-center shrink-0">
+          <a id="phoneDesktop" href="#" class="inline-flex items-center gap-2 bg-brand-pink hover:bg-brand-purple text-white px-5 py-3 rounded-xl font-display font-bold uppercase tracking-wide transition shadow-cta-glow call-emphasis">
+            <i data-lucide="phone-call" class="w-5 h-5"></i>
+            Call Now
+          </a>
         </div>
+
+        <!-- Right: Mobile hamburger -->
+        <div class="md:hidden ml-auto shrink-0">
+          <button
+            class="text-white p-2"
+            onclick="document.getElementById('mobile-menu').classList.toggle('hidden')"
+            aria-label="Open menu"
+          >
+            <i data-lucide="menu" class="w-8 h-8"></i>
+          </button>
+        </div>
+
       </div>
+    </div>
 
-      <!-- Center: Desktop nav -->
-      <nav class="hidden md:flex items-center gap-8 flex-1 justify-center">
-        <a href="#services" class="text-slate-600 hover:text-brand-orange font-medium transition">Services</a>
-        <a href="#areas" class="text-slate-600 hover:text-brand-orange font-medium transition">Areas</a>
-        <a href="#trust" class="text-slate-600 hover:text-brand-orange font-medium transition">Why Us</a>
-        <a href="#quote" class="text-slate-600 hover:text-brand-orange font-medium transition">Quote</a>
-      </nav>
-
-      <!-- Right: Desktop call button -->
-      <div class="hidden md:flex items-center shrink-0">
-        <a id="phoneDesktop" href="#" class="inline-flex items-center gap-2 bg-brand-orange hover:bg-brand-orangeDark text-white px-5 py-3 rounded-xl font-display font-bold uppercase tracking-wide transition shadow-lg shadow-orange-200">
-          <i data-lucide="phone-call" class="w-5 h-5"></i>
+    <div id="mobile-menu" class="hidden md:hidden bg-brand-dark border-t border-white/10">
+      <div class="px-4 py-4 space-y-2">
+        <a href="#services" class="block px-3 py-3 rounded-lg text-slate-200 hover:bg-white/5 font-medium">Services</a>
+        <a href="#areas" class="block px-3 py-3 rounded-lg text-slate-200 hover:bg-white/5 font-medium">Areas Covered</a>
+        <a href="#trust" class="block px-3 py-3 rounded-lg text-slate-200 hover:bg-white/5 font-medium">Why Us</a>
+        <a href="#quote" class="block px-3 py-3 rounded-lg text-slate-200 hover:bg-white/5 font-medium">Quick Quote</a>
+        <a id="phoneMobileMenu" href="#" class="block text-center mt-3 bg-brand-pink hover:bg-brand-purple text-white px-4 py-3 rounded-xl font-display font-bold uppercase tracking-wide transition shadow-cta-glow call-emphasis">
           Call Now
         </a>
+        <a id="whatsappMobileMenu" href="#" class="block text-center mt-2 bg-brand-purple hover:bg-brand-pink text-white px-4 py-3 rounded-xl font-display font-bold uppercase tracking-wide transition">
+          WhatsApp
+        </a>
       </div>
-
-      <!-- Right: Mobile hamburger -->
-      <div class="md:hidden ml-auto shrink-0">
-        <button
-          class="text-brand-dark p-2"
-          onclick="document.getElementById('mobile-menu').classList.toggle('hidden')"
-          aria-label="Open menu"
-        >
-          <i data-lucide="menu" class="w-8 h-8"></i>
-        </button>
-      </div>
-
     </div>
-  </div>
-
-  <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-orange-100">
-    <div class="px-4 py-4 space-y-2">
-      <a href="#services" class="block px-3 py-3 rounded-lg text-slate-700 hover:bg-orange-50 font-medium">Services</a>
-      <a href="#areas" class="block px-3 py-3 rounded-lg text-slate-700 hover:bg-orange-50 font-medium">Areas Covered</a>
-      <a href="#trust" class="block px-3 py-3 rounded-lg text-slate-700 hover:bg-orange-50 font-medium">Why Us</a>
-      <a href="#quote" class="block px-3 py-3 rounded-lg text-slate-700 hover:bg-orange-50 font-medium">Quick Quote</a>
-      <a id="phoneMobileMenu" href="#" class="block text-center mt-3 bg-brand-orange text-white px-4 py-3 rounded-xl font-display font-bold uppercase tracking-wide">
-        Call Now
-      </a>
-      <a id="whatsappMobileMenu" href="#" class="block text-center mt-2 bg-brand-green text-white px-4 py-3 rounded-xl font-display font-bold uppercase tracking-wide">
-        WhatsApp
-      </a>
-    </div>
-  </div>
-</header>
+  </header>
 
   <!-- Hero -->
-  <section class="relative overflow-hidden bg-gradient-to-br from-white via-orange-50 to-white">
-    <div class="absolute inset-0 opacity-60">
-      <div class="absolute top-0 left-0 w-72 h-72 bg-orange-200 rounded-full blur-3xl"></div>
-      <div class="absolute bottom-0 right-0 w-80 h-80 bg-orange-100 rounded-full blur-3xl"></div>
+  <section class="relative overflow-hidden bg-gradient-to-br from-brand-darker via-brand-dark to-brand-darker">
+    <div class="absolute inset-0 opacity-100">
+      <div class="absolute top-0 left-0 w-72 h-72 bg-brand-purple/20 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-0 right-0 w-80 h-80 bg-brand-pink/20 rounded-full blur-3xl"></div>
     </div>
 
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-24 lg:pt-28 lg:pb-28">
       <div class="grid lg:grid-cols-2 gap-12 items-center">
         <div class="animate-on-scroll">
-          <div class="inline-flex items-center gap-2 bg-white border border-orange-200 rounded-full px-4 py-2 mb-6 shadow-sm">
+          <div class="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-2 mb-6 shadow-sm">
             <span class="relative flex h-3 w-3">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-pink opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-3 w-3 bg-brand-pink"></span>
             </span>
-            <span id="heroBadge" class="text-brand-orange font-bold text-sm uppercase tracking-widest"></span>
+            <span id="heroBadge" class="text-brand-pink font-bold text-sm uppercase tracking-widest"></span>
           </div>
 
-          <h1 class="font-display font-bold text-5xl sm:text-6xl lg:text-7xl leading-[0.95] uppercase text-brand-dark mb-6">
-  <span id="heroTitleLine1"></span><br>
-  <span id="heroTitleHighlight" class="text-brand-orange"></span>
-</h1>
+          <h1 class="font-display font-bold text-5xl sm:text-6xl lg:text-7xl leading-[0.95] uppercase text-white mb-6">
+            <span id="heroTitleLine1"></span><br>
+            <span id="heroTitleHighlight" class="text-brand-pink"></span>
+          </h1>
 
-        <p id="heroDescription" class="text-lg sm:text-xl text-slate-600 max-w-2xl leading-relaxed mb-8"></p>
+          <p id="heroDescription" class="text-lg sm:text-xl text-slate-300 max-w-2xl leading-relaxed mb-8"></p>
 
           <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-10">
-            <div class="rounded-xl bg-white border border-orange-100 px-4 py-4 text-sm font-bold uppercase tracking-wide text-slate-700 flex items-center gap-2 shadow-sm">
-              <i data-lucide="clock-3" class="w-4 h-4 text-brand-orange"></i> 24/7
+            <div class="rounded-xl bg-white/5 border border-white/10 px-4 py-4 text-sm font-bold uppercase tracking-wide text-slate-100 flex items-center gap-2 shadow-sm">
+              <i data-lucide="clock-3" class="w-4 h-4 text-brand-pink"></i> 24/7
             </div>
-            <div class="rounded-xl bg-white border border-orange-100 px-4 py-4 text-sm font-bold uppercase tracking-wide text-slate-700 flex items-center gap-2 shadow-sm">
-              <i data-lucide="car" class="w-4 h-4 text-brand-orange"></i> Cars & Vans
+            <div class="rounded-xl bg-white/5 border border-white/10 px-4 py-4 text-sm font-bold uppercase tracking-wide text-slate-100 flex items-center gap-2 shadow-sm">
+              <i data-lucide="car" class="w-4 h-4 text-brand-pink"></i> Cars & Vans
             </div>
-            <div class="rounded-xl bg-white border border-orange-100 px-4 py-4 text-sm font-bold uppercase tracking-wide text-slate-700 flex items-center gap-2 shadow-sm">
-              <i data-lucide="badge-pound-sterling" class="w-4 h-4 text-brand-orange"></i> Quote First
+            <div class="rounded-xl bg-white/5 border border-white/10 px-4 py-4 text-sm font-bold uppercase tracking-wide text-slate-100 flex items-center gap-2 shadow-sm">
+              <i data-lucide="badge-pound-sterling" class="w-4 h-4 text-brand-pink"></i> Quote First
             </div>
-            <div class="rounded-xl bg-white border border-orange-100 px-4 py-4 text-sm font-bold uppercase tracking-wide text-slate-700 flex items-center gap-2 shadow-sm">
-              <i data-lucide="route" class="w-4 h-4 text-brand-orange"></i> Nationwide
+            <div class="rounded-xl bg-white/5 border border-white/10 px-4 py-4 text-sm font-bold uppercase tracking-wide text-slate-100 flex items-center gap-2 shadow-sm">
+              <i data-lucide="route" class="w-4 h-4 text-brand-pink"></i> Nationwide
             </div>
           </div>
 
           <div class="flex flex-col sm:flex-row gap-4">
-            <a id="phoneHero" href="#" class="inline-flex items-center justify-center gap-3 bg-brand-orange hover:bg-brand-orangeDark text-white px-8 py-5 rounded-2xl font-display font-bold text-xl uppercase tracking-wide transition shadow-lg shadow-orange-200">
+            <a id="phoneHero" href="#" class="inline-flex items-center justify-center gap-3 bg-brand-pink hover:bg-brand-purple text-white px-8 py-5 rounded-2xl font-display font-bold text-xl uppercase tracking-wide transition shadow-cta-glow-strong call-emphasis">
               <i data-lucide="phone-call" class="w-6 h-6"></i>
               Call Now
             </a>
 
-            <a id="whatsappHero" href="#" class="inline-flex items-center justify-center gap-3 bg-brand-green hover:bg-green-600 text-white px-8 py-5 rounded-2xl font-display font-bold text-xl uppercase tracking-wide transition shadow-lg shadow-green-100">
+            <a id="whatsappHero" href="#" class="inline-flex items-center justify-center gap-3 bg-brand-purple hover:bg-brand-pink text-white px-8 py-5 rounded-2xl font-display font-bold text-xl uppercase tracking-wide transition shadow-lg">
               <i data-lucide="message-circle" class="w-6 h-6"></i>
               WhatsApp
             </a>
@@ -212,13 +230,13 @@
         </div>
 
         <div class="animate-on-scroll">
-          <div class="bg-white rounded-3xl border border-orange-100 shadow-2xl shadow-orange-100 overflow-hidden">
-            <div class="bg-brand-dark px-6 py-4 flex items-center justify-between">
+          <div class="bg-brand-dark rounded-3xl border border-white/10 shadow-2xl overflow-hidden">
+            <div class="bg-black px-6 py-4 flex items-center justify-between border-b border-white/10">
               <div>
                 <p class="text-white font-display text-2xl font-bold uppercase">Fast Quote</p>
-                <p class="text-orange-200 text-sm uppercase tracking-widest font-bold">Fast Quotes, Direct Contact</p>
+                <p class="text-brand-purple text-sm uppercase tracking-widest font-bold">Fast Quotes, Direct Contact</p>
               </div>
-              <div class="w-12 h-12 rounded-xl bg-brand-orange flex items-center justify-center">
+              <div class="w-12 h-12 rounded-xl bg-brand-pink flex items-center justify-center shadow-lg shadow-[rgba(255,77,166,0.22)]">
                 <i data-lucide="truck" class="w-6 h-6 text-white"></i>
               </div>
             </div>
@@ -226,36 +244,36 @@
             <div class="p-8">
               <div class="space-y-5">
                 <div class="flex items-start gap-3">
-                  <div class="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-brand-orange font-bold">1</div>
+                  <div class="w-10 h-10 rounded-full bg-brand-pink/15 flex items-center justify-center text-brand-pink font-bold">1</div>
                   <div>
-                    <h3 class="font-bold uppercase text-brand-dark">Send Pickup Location</h3>
-<p class="text-slate-600 text-sm">Tell us exactly where the vehicle is so we can quote quickly.</p>
+                    <h3 class="font-bold uppercase text-white">Send Pickup Location</h3>
+                    <p class="text-slate-300 text-sm">Tell us exactly where the vehicle is so we can quote quickly.</p>
                   </div>
                 </div>
 
                 <div class="flex items-start gap-3">
-                  <div class="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-brand-orange font-bold">2</div>
+                  <div class="w-10 h-10 rounded-full bg-brand-pink/15 flex items-center justify-center text-brand-pink font-bold">2</div>
                   <div>
-                    <h3 class="font-bold uppercase text-brand-dark">Tell Us Vehicle Type</h3>
-<p class="text-slate-600 text-sm">Car, van, 4x4, non-runner or light commercial vehicle.</p>
+                    <h3 class="font-bold uppercase text-white">Tell Us Vehicle Type</h3>
+                    <p class="text-slate-300 text-sm">Car, van, 4x4, non-runner or light commercial vehicle.</p>
                   </div>
                 </div>
 
                 <div class="flex items-start gap-3">
-                  <div class="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-brand-orange font-bold">3</div>
+                  <div class="w-10 h-10 rounded-full bg-brand-pink/15 flex items-center justify-center text-brand-pink font-bold">3</div>
                   <div>
-                    <h3 class="font-bold uppercase text-brand-dark">Get A Quick Quote</h3>
-<p class="text-slate-600 text-sm">Clear pricing upfront before any recovery or transport begins.</p>
+                    <h3 class="font-bold uppercase text-white">Get A Quick Quote</h3>
+                    <p class="text-slate-300 text-sm">Clear pricing upfront before any recovery or transport begins.</p>
                   </div>
                 </div>
               </div>
 
               <div class="mt-8 grid gap-3">
-                <a id="phoneHeroCard" href="#" class="inline-flex items-center justify-center gap-3 bg-brand-orange hover:bg-brand-orangeDark text-white px-6 py-4 rounded-2xl font-display font-bold uppercase tracking-wide transition">
+                <a id="phoneHeroCard" href="#" class="inline-flex items-center justify-center gap-3 bg-brand-pink hover:bg-brand-purple text-white px-6 py-4 rounded-2xl font-display font-bold uppercase tracking-wide transition shadow-cta-glow call-emphasis">
                   <i data-lucide="phone" class="w-5 h-5"></i>
                   Call Now
                 </a>
-                <a id="whatsappHeroCard" href="#" class="inline-flex items-center justify-center gap-3 bg-white border border-green-200 hover:bg-green-50 text-brand-green px-6 py-4 rounded-2xl font-display font-bold uppercase tracking-wide transition">
+                <a id="whatsappHeroCard" href="#" class="inline-flex items-center justify-center gap-3 bg-transparent border border-brand-purple/40 hover:bg-brand-purple hover:border-brand-purple text-white px-6 py-4 rounded-2xl font-display font-bold uppercase tracking-wide transition">
                   <i data-lucide="message-circle" class="w-5 h-5"></i>
                   WhatsApp Us
                 </a>
@@ -268,56 +286,56 @@
   </section>
 
   <!-- Services -->
-  <section id="services" class="py-24 bg-white scroll-mt-28">
+  <section id="services" class="py-24 bg-brand-darker scroll-mt-28">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-14 animate-on-scroll">
-        <span class="text-brand-orange font-bold uppercase tracking-[0.25em] text-sm">Services</span>
-       <h2 class="font-display font-bold text-4xl md:text-5xl uppercase mt-3 text-brand-dark">Our Recovery Services</h2>
-<p class="text-slate-600 mt-5 text-lg">
-  Fast, reliable vehicle recovery and transport across South East London with direct contact and quick response.
-</p>
+        <span class="text-brand-purple font-bold uppercase tracking-[0.25em] text-sm">Services</span>
+        <h2 class="font-display font-bold text-4xl md:text-5xl uppercase mt-3 text-white">Our Recovery Services</h2>
+        <p class="text-slate-300 mt-5 text-lg">
+          Fast, reliable vehicle recovery and transport across South East London with direct contact and quick response.
+        </p>
       </div>
 
       <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-6">
-        <div class="bg-white border border-orange-100 rounded-2xl p-7 animate-on-scroll shadow-sm hover:shadow-lg hover:-translate-y-1 transition">
-          <div class="w-14 h-14 rounded-2xl bg-orange-100 flex items-center justify-center mb-5">
-            <i data-lucide="wrench" class="w-7 h-7 text-brand-orange"></i>
+        <div class="bg-brand-dark border border-white/10 rounded-2xl p-7 animate-on-scroll shadow-sm hover:shadow-lg hover:-translate-y-1 transition">
+          <div class="w-14 h-14 rounded-2xl bg-brand-pink/15 flex items-center justify-center mb-5">
+            <i data-lucide="wrench" class="w-7 h-7 text-brand-pink"></i>
           </div>
-          <h3 class="font-display font-bold text-2xl uppercase mb-3 text-brand-dark">Breakdown Recovery</h3>
-          <p class="text-slate-600 leading-relaxed">Fast assistance for non-starting vehicles, roadside faults and urgent breakdown callouts.</p>
+          <h3 class="font-display font-bold text-2xl uppercase mb-3 text-white">Breakdown Recovery</h3>
+          <p class="text-slate-300 leading-relaxed">Fast assistance for non-starting vehicles, roadside faults and urgent breakdown callouts.</p>
         </div>
 
-        <div class="bg-white border border-orange-100 rounded-2xl p-7 animate-on-scroll shadow-sm hover:shadow-lg hover:-translate-y-1 transition">
-          <div class="w-14 h-14 rounded-2xl bg-orange-100 flex items-center justify-center mb-5">
-            <i data-lucide="triangle-alert" class="w-7 h-7 text-brand-orange"></i>
+        <div class="bg-brand-dark border border-white/10 rounded-2xl p-7 animate-on-scroll shadow-sm hover:shadow-lg hover:-translate-y-1 transition">
+          <div class="w-14 h-14 rounded-2xl bg-brand-pink/15 flex items-center justify-center mb-5">
+            <i data-lucide="triangle-alert" class="w-7 h-7 text-brand-pink"></i>
           </div>
-          <h3 class="font-display font-bold text-2xl uppercase mb-3 text-brand-dark">Accident Recovery</h3>
-          <p class="text-slate-600 leading-relaxed">Safe collection and transport after collisions to your chosen destination.</p>
+          <h3 class="font-display font-bold text-2xl uppercase mb-3 text-white">Accident Recovery</h3>
+          <p class="text-slate-300 leading-relaxed">Safe collection and transport after collisions to your chosen destination.</p>
         </div>
 
-        <div class="bg-white border border-orange-100 rounded-2xl p-7 animate-on-scroll shadow-sm hover:shadow-lg hover:-translate-y-1 transition">
-          <div class="w-14 h-14 rounded-2xl bg-orange-100 flex items-center justify-center mb-5">
-            <i data-lucide="truck" class="w-7 h-7 text-brand-orange"></i>
+        <div class="bg-brand-dark border border-white/10 rounded-2xl p-7 animate-on-scroll shadow-sm hover:shadow-lg hover:-translate-y-1 transition">
+          <div class="w-14 h-14 rounded-2xl bg-brand-pink/15 flex items-center justify-center mb-5">
+            <i data-lucide="truck" class="w-7 h-7 text-brand-pink"></i>
           </div>
-          <h3 class="font-display font-bold text-2xl uppercase mb-3 text-brand-dark">Vehicle Transport</h3>
-          <p class="text-slate-600 leading-relaxed">Local and long-distance transport for private moves, garages and auction vehicles.</p>
+          <h3 class="font-display font-bold text-2xl uppercase mb-3 text-white">Vehicle Transport</h3>
+          <p class="text-slate-300 leading-relaxed">Local and long-distance transport for private moves, garages and auction vehicles.</p>
         </div>
 
-        <div class="bg-white border border-orange-100 rounded-2xl p-7 animate-on-scroll shadow-sm hover:shadow-lg hover:-translate-y-1 transition">
-          <div class="w-14 h-14 rounded-2xl bg-orange-100 flex items-center justify-center mb-5">
-            <i data-lucide="car-front" class="w-7 h-7 text-brand-orange"></i>
+        <div class="bg-brand-dark border border-white/10 rounded-2xl p-7 animate-on-scroll shadow-sm hover:shadow-lg hover:-translate-y-1 transition">
+          <div class="w-14 h-14 rounded-2xl bg-brand-pink/15 flex items-center justify-center mb-5">
+            <i data-lucide="car-front" class="w-7 h-7 text-brand-pink"></i>
           </div>
-          <h3 class="font-display font-bold text-2xl uppercase mb-3 text-brand-dark">Non-Runner Recovery</h3>
-          <p class="text-slate-600 leading-relaxed">Ideal for vehicles that do not start, do not roll properly, or need careful handling.</p>
+          <h3 class="font-display font-bold text-2xl uppercase mb-3 text-white">Non-Runner Recovery</h3>
+          <p class="text-slate-300 leading-relaxed">Ideal for vehicles that do not start, do not roll properly, or need careful handling.</p>
         </div>
       </div>
 
       <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center animate-on-scroll">
-        <a id="phoneServices" href="#" class="inline-flex items-center justify-center gap-3 bg-brand-orange hover:bg-brand-orangeDark text-white px-8 py-4 rounded-2xl font-display font-bold uppercase tracking-wide transition shadow-lg shadow-orange-200">
+        <a id="phoneServices" href="#" class="inline-flex items-center justify-center gap-3 bg-brand-pink hover:bg-brand-purple text-white px-8 py-4 rounded-2xl font-display font-bold uppercase tracking-wide transition shadow-cta-glow call-emphasis">
           <i data-lucide="phone-call" class="w-5 h-5"></i>
           Call Now
         </a>
-        <a id="whatsappServices" href="#" class="inline-flex items-center justify-center gap-3 bg-brand-green hover:bg-green-600 text-white px-8 py-4 rounded-2xl font-display font-bold uppercase tracking-wide transition">
+        <a id="whatsappServices" href="#" class="inline-flex items-center justify-center gap-3 bg-brand-purple hover:bg-brand-pink text-white px-8 py-4 rounded-2xl font-display font-bold uppercase tracking-wide transition">
           <i data-lucide="message-circle" class="w-5 h-5"></i>
           WhatsApp
         </a>
@@ -326,24 +344,24 @@
   </section>
 
   <!-- Areas -->
-  <section id="areas" class="py-24 bg-brand-soft border-y border-orange-100 scroll-mt-28">
+  <section id="areas" class="py-24 bg-brand-soft border-y border-white/10 scroll-mt-28">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <div class="max-w-3xl mx-auto mb-12 animate-on-scroll">
-        <span class="text-brand-orange font-bold uppercase tracking-[0.25em] text-sm">Areas Covered</span>
-        <h2 class="font-display font-bold text-4xl md:text-5xl uppercase mt-3 text-brand-dark">Local Coverage With Nationwide Transport</h2>
-        <p class="text-slate-600 mt-5 text-lg">
+        <span class="text-brand-purple font-bold uppercase tracking-[0.25em] text-sm">Areas Covered</span>
+        <h2 class="font-display font-bold text-4xl md:text-5xl uppercase mt-3 text-white">Local Coverage With Nationwide Transport</h2>
+        <p class="text-slate-300 mt-5 text-lg">
           Fast local coverage across South East London, with nationwide transport available when needed.
         </p>
       </div>
 
-     <div class="flex flex-wrap justify-center gap-3 animate-on-scroll" id="areasGrid"></div>
+      <div class="flex flex-wrap justify-center gap-3 animate-on-scroll" id="areasGrid"></div>
 
       <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center animate-on-scroll">
-        <a id="phoneAreas" href="#" class="inline-flex items-center justify-center gap-3 bg-brand-orange hover:bg-brand-orangeDark text-white px-8 py-4 rounded-2xl font-display font-bold uppercase tracking-wide transition shadow-lg shadow-orange-200">
+        <a id="phoneAreas" href="#" class="inline-flex items-center justify-center gap-3 bg-brand-pink hover:bg-brand-purple text-white px-8 py-4 rounded-2xl font-display font-bold uppercase tracking-wide transition shadow-cta-glow call-emphasis">
           <i data-lucide="phone" class="w-5 h-5"></i>
           Call Now
         </a>
-        <a id="whatsappAreas" href="#" class="inline-flex items-center justify-center gap-3 bg-brand-green hover:bg-green-600 text-white px-8 py-4 rounded-2xl font-display font-bold uppercase tracking-wide transition">
+        <a id="whatsappAreas" href="#" class="inline-flex items-center justify-center gap-3 bg-brand-purple hover:bg-brand-pink text-white px-8 py-4 rounded-2xl font-display font-bold uppercase tracking-wide transition">
           <i data-lucide="message-circle" class="w-5 h-5"></i>
           WhatsApp
         </a>
@@ -352,45 +370,45 @@
   </section>
 
   <!-- Trust -->
-  <section id="trust" class="py-24 bg-white scroll-mt-28">
+  <section id="trust" class="py-24 bg-brand-darker scroll-mt-28">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-14 animate-on-scroll">
-        <span class="text-brand-orange font-bold uppercase tracking-[0.25em] text-sm">Why Choose Us</span>
-        <h2 class="font-display font-bold text-4xl md:text-5xl uppercase mt-3 text-brand-dark">Why Customers Choose Us</h2>
+        <span class="text-brand-purple font-bold uppercase tracking-[0.25em] text-sm">Why Choose Us</span>
+        <h2 class="font-display font-bold text-4xl md:text-5xl uppercase mt-3 text-white">Why Customers Choose Us</h2>
       </div>
 
       <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-6">
-        <div class="bg-white border border-orange-100 rounded-2xl p-7 animate-on-scroll shadow-sm">
-          <i data-lucide="clock-4" class="w-8 h-8 text-brand-orange mb-5"></i>
-          <h3 class="font-display font-bold text-2xl uppercase mb-3 text-brand-dark">24/7 Service</h3>
-          <p class="text-slate-600">Clear availability for urgent recovery calls day or night.</p>
+        <div class="bg-brand-dark border border-white/10 rounded-2xl p-7 animate-on-scroll shadow-sm">
+          <i data-lucide="clock-4" class="w-8 h-8 text-brand-pink mb-5"></i>
+          <h3 class="font-display font-bold text-2xl uppercase mb-3 text-white">24/7 Service</h3>
+          <p class="text-slate-300">Clear availability for urgent recovery calls day or night.</p>
         </div>
 
-        <div class="bg-white border border-orange-100 rounded-2xl p-7 animate-on-scroll shadow-sm">
-          <i data-lucide="zap" class="w-8 h-8 text-brand-orange mb-5"></i>
-          <h3 class="font-display font-bold text-2xl uppercase mb-3 text-brand-dark">Fast Response</h3>
-          <p class="text-slate-600">Quick response for urgent recovery and roadside assistance.</p>
+        <div class="bg-brand-dark border border-white/10 rounded-2xl p-7 animate-on-scroll shadow-sm">
+          <i data-lucide="zap" class="w-8 h-8 text-brand-pink mb-5"></i>
+          <h3 class="font-display font-bold text-2xl uppercase mb-3 text-white">Fast Response</h3>
+          <p class="text-slate-300">Quick response for urgent recovery and roadside assistance.</p>
         </div>
 
-        <div class="bg-white border border-orange-100 rounded-2xl p-7 animate-on-scroll shadow-sm">
-          <i data-lucide="truck" class="w-8 h-8 text-brand-orange mb-5"></i>
-          <h3 class="font-display font-bold text-2xl uppercase mb-3 text-brand-dark">Professional Recovery Truck</h3>
-          <p class="text-slate-600">Professional vehicle handling for safe recovery and transport.</p>
+        <div class="bg-brand-dark border border-white/10 rounded-2xl p-7 animate-on-scroll shadow-sm">
+          <i data-lucide="truck" class="w-8 h-8 text-brand-pink mb-5"></i>
+          <h3 class="font-display font-bold text-2xl uppercase mb-3 text-white">Professional Recovery Truck</h3>
+          <p class="text-slate-300">Professional vehicle handling for safe recovery and transport.</p>
         </div>
 
-        <div class="bg-white border border-orange-100 rounded-2xl p-7 animate-on-scroll shadow-sm">
-          <i data-lucide="wallet" class="w-8 h-8 text-brand-orange mb-5"></i>
-          <h3 class="font-display font-bold text-2xl uppercase mb-3 text-brand-dark">Fair Pricing</h3>
-          <p class="text-slate-600">Customers get a clear quote before the job starts.</p>
+        <div class="bg-brand-dark border border-white/10 rounded-2xl p-7 animate-on-scroll shadow-sm">
+          <i data-lucide="wallet" class="w-8 h-8 text-brand-pink mb-5"></i>
+          <h3 class="font-display font-bold text-2xl uppercase mb-3 text-white">Fair Pricing</h3>
+          <p class="text-slate-300">Customers get a clear quote before the job starts.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Quote CTA -->
-  <section id="quote" class="py-20 bg-brand-dark scroll-mt-28">
+  <section id="quote" class="py-20 bg-black scroll-mt-28">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="rounded-3xl bg-gradient-to-r from-brand-orange to-brand-orangeDark p-10 md:p-14 text-center shadow-2xl animate-on-scroll">
+      <div class="rounded-3xl bg-gradient-to-r from-brand-pink to-brand-purple p-10 md:p-14 text-center shadow-2xl animate-on-scroll">
         <span class="inline-flex items-center gap-2 bg-white/15 border border-white/20 rounded-full px-4 py-2 text-sm text-white font-bold uppercase tracking-widest mb-6">
           <i data-lucide="badge-alert" class="w-4 h-4"></i>
           Quick Quote
@@ -401,15 +419,15 @@
         </h2>
 
         <p class="text-white/90 text-lg max-w-2xl mx-auto mb-8">
-  Call or WhatsApp now for a fast, direct quote.
-</p>
+          Call or WhatsApp now for a fast, direct quote.
+        </p>
 
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <a id="phoneQuote" href="#" class="inline-flex items-center justify-center gap-3 bg-white text-brand-orange hover:bg-orange-50 px-8 py-4 rounded-2xl font-display font-bold text-lg uppercase tracking-wide transition shadow-lg">
+          <a id="phoneQuote" href="#" class="inline-flex items-center justify-center gap-3 bg-white text-brand-pink hover:bg-slate-100 px-8 py-4 rounded-2xl font-display font-bold text-lg uppercase tracking-wide transition shadow-lg">
             <i data-lucide="phone-call" class="w-5 h-5"></i>
             Call Now
           </a>
-          <a id="whatsappQuote" href="#" class="inline-flex items-center justify-center gap-3 bg-brand-green hover:bg-green-600 text-white px-8 py-4 rounded-2xl font-display font-bold text-lg uppercase tracking-wide transition shadow-lg">
+          <a id="whatsappQuote" href="#" class="inline-flex items-center justify-center gap-3 bg-brand-purple hover:bg-brand-pink text-white px-8 py-4 rounded-2xl font-display font-bold text-lg uppercase tracking-wide transition shadow-lg">
             <i data-lucide="message-circle" class="w-5 h-5"></i>
             WhatsApp
           </a>
@@ -419,44 +437,44 @@
   </section>
 
   <!-- Footer -->
-  <footer class="bg-white border-t border-orange-100">
+  <footer class="bg-brand-darker border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div class="grid md:grid-cols-3 gap-10 items-start">
         <div>
           <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 rounded-xl bg-brand-orange flex items-center justify-center">
+            <div class="w-10 h-10 rounded-xl bg-brand-pink flex items-center justify-center shadow-lg shadow-[rgba(255,77,166,0.22)]">
               <i data-lucide="truck" class="w-5 h-5 text-white"></i>
             </div>
             <div>
-              <span id="footerBrandLine1" class="block font-display text-xl font-bold uppercase text-brand-dark"></span>
-<span id="footerBrandLine2" class="block text-brand-orange text-xs font-bold tracking-[0.25em] uppercase"></span>
+              <span id="footerBrandLine1" class="block font-display text-xl font-bold uppercase text-white"></span>
+              <span id="footerBrandLine2" class="block text-brand-purple text-xs font-bold tracking-[0.25em] uppercase"></span>
             </div>
           </div>
-          <p class="text-slate-600 leading-relaxed">
-Fast, reliable vehicle recovery and transport across South East London with direct contact and clear pricing.
-</p>
+          <p class="text-slate-300 leading-relaxed">
+            Fast, reliable vehicle recovery and transport across South East London with direct contact and clear pricing.
+          </p>
         </div>
 
         <div>
-          <h4 class="font-display font-bold text-xl uppercase mb-4 text-brand-dark">What We Offer</h4>
-<ul class="space-y-2 text-slate-600">
-  <li>24/7 Breakdown Recovery</li>
-  <li>Accident & Emergency Recovery</li>
-  <li>Vehicle Transport (Local & Nationwide)</li>
-  <li>Non-Runner & Faulty Vehicle Recovery</li>
-  <li>Instant Quotes Before Work Starts</li>
-</ul>
-<p class="text-slate-600 mt-4">Call or WhatsApp now for a fast, direct quote.</p>
+          <h4 class="font-display font-bold text-xl uppercase mb-4 text-white">What We Offer</h4>
+          <ul class="space-y-2 text-slate-300">
+            <li>24/7 Breakdown Recovery</li>
+            <li>Accident & Emergency Recovery</li>
+            <li>Vehicle Transport (Local & Nationwide)</li>
+            <li>Non-Runner & Faulty Vehicle Recovery</li>
+            <li>Instant Quotes Before Work Starts</li>
+          </ul>
+          <p class="text-slate-300 mt-4">Call or WhatsApp now for a fast, direct quote.</p>
         </div>
 
         <div>
-          <h4 class="font-display font-bold text-xl uppercase mb-4 text-brand-dark">Instant Contact</h4>
+          <h4 class="font-display font-bold text-xl uppercase mb-4 text-white">Instant Contact</h4>
           <div class="space-y-3">
-            <a id="phoneFooter" href="#" class="w-full inline-flex items-center justify-center gap-3 bg-brand-orange hover:bg-brand-orangeDark text-white px-6 py-3 rounded-2xl font-display font-bold uppercase tracking-wide transition">
+            <a id="phoneFooter" href="#" class="w-full inline-flex items-center justify-center gap-3 bg-brand-pink hover:bg-brand-purple text-white px-6 py-3 rounded-2xl font-display font-bold uppercase tracking-wide transition shadow-cta-glow call-emphasis">
               <i data-lucide="phone" class="w-5 h-5"></i>
               Call Now
             </a>
-            <a id="whatsappFooter" href="#" class="w-full inline-flex items-center justify-center gap-3 bg-brand-green hover:bg-green-600 text-white px-6 py-3 rounded-2xl font-display font-bold uppercase tracking-wide transition">
+            <a id="whatsappFooter" href="#" class="w-full inline-flex items-center justify-center gap-3 bg-brand-purple hover:bg-brand-pink text-white px-6 py-3 rounded-2xl font-display font-bold uppercase tracking-wide transition">
               <i data-lucide="message-circle" class="w-5 h-5"></i>
               WhatsApp
             </a>
@@ -467,20 +485,19 @@ Fast, reliable vehicle recovery and transport across South East London with dire
   </footer>
 
   <!-- Mobile Sticky CTA -->
-  <div class="fixed bottom-0 inset-x-0 z-50 md:hidden bg-white/95 backdrop-blur-lg border-t border-orange-100">
+  <div class="fixed bottom-0 inset-x-0 z-50 md:hidden bg-brand-dark/95 backdrop-blur-lg border-t border-white/10">
     <div class="grid grid-cols-2 gap-3 p-3">
-      <a id="phoneMobileSticky" href="#" class="inline-flex items-center justify-center gap-2 bg-brand-orange hover:bg-brand-orangeDark text-white py-3 rounded-xl font-display font-bold uppercase tracking-wide transition">
+      <a id="phoneMobileSticky" href="#" class="inline-flex items-center justify-center gap-2 bg-brand-pink hover:bg-brand-purple text-white py-3 rounded-xl font-display font-bold uppercase tracking-wide transition shadow-cta-glow call-emphasis">
         <i data-lucide="phone-call" class="w-5 h-5"></i>
         Call
       </a>
-      <a id="whatsappMobileSticky" href="#" class="inline-flex items-center justify-center gap-2 bg-brand-green hover:bg-green-600 text-white py-3 rounded-xl font-display font-bold uppercase tracking-wide transition">
+      <a id="whatsappMobileSticky" href="#" class="inline-flex items-center justify-center gap-2 bg-brand-purple hover:bg-brand-pink text-white py-3 rounded-xl font-display font-bold uppercase tracking-wide transition">
         <i data-lucide="message-circle" class="w-5 h-5"></i>
         WhatsApp
       </a>
     </div>
   </div>
 
-  
 <script>
   lucide.createIcons();
 
@@ -523,7 +540,7 @@ Fast, reliable vehicle recovery and transport across South East London with dire
   const areasGrid = document.getElementById('areasGrid');
   if (areasGrid) {
     areasGrid.innerHTML = SITE.areas.map(area => `
-      <span class="px-6 py-3 rounded-xl bg-white border border-orange-100 text-brand-dark font-bold uppercase tracking-wide shadow-sm">${area}</span>
+      <span class="px-6 py-3 rounded-xl bg-brand-dark border border-white/10 text-white font-bold uppercase tracking-wide shadow-sm">${area}</span>
     `).join('');
   }
 
